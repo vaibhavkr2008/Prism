@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Prism beta private Bedrock-compatible Gemini Live adapter
+Parameters:
+  GeminiSecretArn:
+    Type: String
+    Description: ARN of an existing Secrets Manager secret in this region (plain key or JSON with GEMINI_API_KEY).
+  AllowHints:
+    Type: String
+    Default: 'false'
+    AllowedValues: ['true','false']
+Resources:
+  Runtime:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: runtime/
+      Handler: lambda_handler.handler
+      Runtime: python3.12
+      Architectures: [x86_64]
+      Timeout: 150
+      MemorySize: 512
+      Environment:
+        Variables:
+          KEY_SECRET_ARN: !Ref GeminiSecretArn
+          ALLOW_HINTS: !Ref AllowHints
+      Policies:
+        - Statement:
+          - Effect: Allow
+            Action: secretsmanager:GetSecretValue
+            Resource: !Ref GeminiSecretArn
+Outputs:
+  FunctionArn:
+    Value: !GetAtt Runtime.Arn

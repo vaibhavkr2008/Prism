@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism · Sandbox verification</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:36px 24px 60px;max-width:900px;font:16px/1.55 system-ui,sans-serif;color:#201c36}
+header,footer{color:#6942dc;font-weight:600}header{border-bottom:1px solid #eae6fa;padding-bottom:16px}
+h1{font-size:clamp(28px,5vw,42px);letter-spacing:-.05em;line-height:1.15;margin:30px 0 12px}
+h2{letter-spacing:-.03em;margin:32px 0 10px;font-size:22px}p{color:#55536c;max-width:76ch}
+strong{color:#312555}section{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0}
+section div{border-radius:14px;background:#f4f0ff;padding:14px;font-size:14px}
+section b{display:block;font-size:25px;color:#683ed4}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:14px}
+th,td{padding:10px;border-bottom:1px solid #e9e8f2;vertical-align:top}th{background:#f9f8fd}td:last-child,th:last-child{text-align:right;white-space:nowrap}
+code{font-size:.92em;overflow-wrap:anywhere}footer{margin:30px 0;font-size:14px}
+@media(max-width:550px){body{padding:18px 12px}section div{padding:10px;font-size:12px}th,td{padding:6px;font-size:12px}}
+@media print{body{padding:0;font-size:11pt}tr,section{break-inside:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header>Prism &nbsp; / &nbsp; Sandbox verification &nbsp; · &nbsp; Gemini 4 Live</header>
+<h1>54 checks passed</h1>
+<p>The local chat interface uploaded a synthetic label to Gemini and returned both fields correctly. The label contained a box ID and a quantity. The browser received the validated JSON in <strong>2.55 seconds</strong>.</p>
+<section><div><b>15 / 15</b>Live scenarios, including one cache hit</div><div><b>17 / 17</b>Browser checks</div><div><b>22 / 22</b>Local automated tests</div></section>
+<h2>Live results</h2>
+<p>One measured run per scenario, using synthetic inputs through the local adapter. Each row passed its acceptance check. Latency includes the round trip and any validation. The browser measurement runs from Send until the answer controls appear.</p>
+<table><thead><tr><th>Case</th><th>Observed result</th><th>Time</th></tr></thead>
+<tbody>
+<tr><td>PNG receipt</td><td>Read North Market, desk 8126, Paper and Ink, total $22.25.</td><td>2,957 ms</td></tr>
+<tr><td>WebP shapes</td><td>Counted three blue circles and one red square.</td><td>2,969 ms</td></tr>
+<tr><td>JPEG small print</td><td>Extracted desk 8126 and total 22.25 as numbers in JSON.</td><td>3,495 ms</td></tr>
+<tr><td>Bar chart</td><td>Ranked the three bars BEE, FOX, ANT by height.</td><td>2,200 ms</td></tr>
+<tr><td>Browser upload</td><td>Recovered the exact ID and quantity 46 from a PNG.</td><td>2,552 ms</td></tr>
+<tr><td>Python</td><td>Syntax tree matched the expected square function.</td><td>1,251 ms</td></tr>
+<tr><td>Conversation</td><td>Recalled the name Cedar from an earlier turn.</td><td>1,224 ms</td></tr>
+<tr><td>Mermaid</td><td>Upload → Inspect → Export. Parsed and rendered as an SVG.</td><td>4,370 ms</td></tr>
+<tr><td>Note summary</td><td>Identified Ori as owner and April 12 as the deadline.</td><td>1,602 ms</td></tr>
+<tr><td>Translation</td><td>“Good night” translated to “Buenas noches”.</td><td>1,238 ms</td></tr>
+<tr><td>JSON schema</td><td>Validated the exact values lime and 4.</td><td>1,556 ms</td></tr>
+<tr><td>Converse HTTP</td><td>Parsed kiwi from the expected response structure.</td><td>1,227 ms</td></tr>
+<tr><td>Background job</td><td>Polled to completion and verified cyan.</td><td>1,234 ms</td></tr>
+<tr><td>Uncached arithmetic</td><td>96 × 7 returned 672 on a cache miss.</td><td>1,286 ms</td></tr>
+<tr><td>Cached repeat</td><td>Same answer served by the adapter on a cache hit.</td><td>3 ms</td></tr>
+</tbody></table>
+<h2>Browser and API coverage</h2>
+<p><strong>17 browser assertions.</strong> Desktop Edge at 1440 × 900 and a 390 × 844 viewport. Tested API docs, quota information, saved preferences, missing and corrupt attachments, preview and removal, image request scope, Markdown sanitization, follow-up context, CSV summarization payload, chat restoration, metadata export, mobile layout, sidebar controls and browser errors. The UI regression suite simulated chat responses. The separate browser upload above used the real model.</p>
+<p><strong>22 local tests.</strong> Covered request validation, quota reservations and expiry, cooldown and retry behavior, concurrent calls and duplicate merging, local and simulated Redis queues, image resizing and transparency, format rejection, text extraction from PDFs, blank and locked documents, cross-site submissions, session isolation, reindexing, context limits and schema retries.</p>
+<h2>What the results establish</h2>
+<p>The first exploratory video-frame request ended without a function result. The final adapter attaches the image directly to the text turn. The five image cases above passed with this method. A chat attachment goes to Gemini only on the turn you attach it. Follow-ups use the text conversation.</p>
+<p>All images were synthetic. Handwriting, glare, real phone photos and complex multi-page layouts need their own evaluation. PDF reading uses selectable text. Attach a screenshot for scanned pages. The Python check parses syntax without executing code.</p>
+<p>These timings describe one local run. Live API token counts were unavailable for the measured chat responses, so the quota monitor used estimates. The checks did not measure sustained throughput, production Redis recovery or the provider's quota ceiling.</p>
+<footer>Prism · Local sandbox &nbsp; / &nbsp; Verification snapshot</footer>
+</body>
+</html>

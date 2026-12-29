@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prism | Scale tests</title>
+<link rel="icon" href="/web/logo.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:32px auto;max-width:900px;padding:0 22px 70px;color:#262339;font:16px/1.6 system-ui,sans-serif}
+a{color:#643bdc;font-weight:600}h1,h2{letter-spacing:-.04em;line-height:1.16}
+h1{font-size:clamp(32px,5vw,48px);margin:24px 0}
+h2{margin-top:42px;font-size:24px}p{color:#58586e}strong{color:#2d234b}
+article{padding:16px 20px;background:#f5f2ff;border-left:4px solid #7b59ec;border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:11px;border-bottom:1px solid #edeaf4;text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}th{background:#f6f5fc}code{white-space:pre-wrap;overflow-wrap:anywhere;color:#523997;background:#f7f6ff}
+@media(max-width:600px){body{padding:0 14px}th,td{font-size:12px;padding:6px}}
+@media print{tr,article{break-inside:avoid}h2{break-after:avoid}}
+</style></head>
+<body>
+<a href="/">Prism sandbox</a>
+<h1>Diagram size, record search and context recall</h1>
+<article>Gemini produced an exact <strong>1,000-node</strong> flowchart. The local renderer handled <strong>1,500 edges</strong>. The search benchmark used <strong>19,000 synthetic tickets</strong> stored in the local project prism19k.</article>
+<h2>How large a diagram can I make?</h2>
+<p>For each size, Gemini had to write the complete source for a four-way tree with numbered nodes. The check compared every node ID and directed edge in the rendered SVG with the expected sets. Times include generation, validation and rendering.</p>
+<table><thead><tr><th>Requested nodes</th><th>Verified edges</th><th>Time</th><th>Result</th></tr></thead><tbody>
+<tr><td>25</td><td>24</td><td>5.38 s</td><td>Exact</td></tr>
+<tr><td>100</td><td>99</td><td>6.22 s</td><td>Exact</td></tr>
+<tr><td>250</td><td>249</td><td>8.63 s</td><td>Exact</td></tr>
+<tr><td>500</td><td>499</td><td>13.24 s</td><td>Exact</td></tr>
+<tr><td>1,000</td><td>999</td><td>22.73 s</td><td>Exact</td></tr>
+<tr><td>1,501</td><td>—</td><td>46.50 s</td><td>Failed twice</td></tr></tbody></table>
+<p>One measured run per size. The largest successful source had 11,452 characters. The failure yielded a validation error. Its cause is unresolved. These were simple trees with short labels. Dense graphs, long labels, and different diagram types may reach layout or output limits earlier. A first measurement script read the wrong SVG ID component. The displayed results come from the corrected rerun.</p>
+<p><strong>Local rendering.</strong> The original 500-edge limit accepted a 501-node tree and rejected a 502-node tree. The upgraded renderer accepted a 1,501-node tree with 1,500 edges in 9.02 s and rejected the 1,502-node tree. A 1,000-node linear chain also rendered in 9.37 s. Source is capped at 50,000 UTF-16 units with a 25-second renderer timeout.</p>
+<p>Select Mermaid and paste source starting with <code>flowchart TD</code> for local rendering. Click the preview to zoom. For 19,000 records, count groups first, graph the relationships between groups, and use individual diagrams for drill-down.</p>
+<h2>How will search work on 19,000 entries?</h2>
+<p>Each synthetic ticket has a city, owner, device, issue and turnaround time. The index uses local embeddings and full-text search. Recognized unique keys take an indexed SQLite shortcut. The adapter merges semantic and keyword ranks, packs up to six excerpts and returns row references. Counts run over all imported records in SQLite.</p>
+<table><thead><tr><th>Warm query type</th><th>Top 1</th><th>Median</th><th>95th percentile</th></tr></thead><tbody>
+<tr><td>Ticket ID in a question</td><td>40/40</td><td>0.23 ms</td><td>0.34 ms</td></tr>
+<tr><td>Owner, city, device and issue</td><td>40/40</td><td>13.28 ms</td><td>16.31 ms</td></tr>
+<tr><td>Same fields with paraphrased issue</td><td>40/40</td><td>15.53 ms</td><td>18.49 ms</td></tr>
+</tbody></table>
+<p>Measurements are in-process retrieval only, with one cold semantic call at 1.24 s. The original full comparison was interrupted after several minutes. Three separate baseline probes took 6.78 s and 2.71 s for field and paraphrase queries, and exceeded a 12 s SQL deadline for the ID question. These are illustrative individual samples. The improved index uses a reusable matrix and avoids a large nested full-text lookup. The fixture took 341 s to embed and write on this computer. The indexed database measured about 44 MiB.</p>
+<p><strong>Ambiguity test.</strong> Every city and device combination has 50 owners. When the owner was omitted, the preselected ticket appeared in the first six for 2/20 full-issue queries and 0/20 vague queries. Multiple tickets fit equally well. Ask for another identifying field or use the ID. All 20 missing-ID queries returned zero results and 20/20 two-ID queries retrieved both rows.</p>
+<p><strong>Live answers.</strong> The exact question about INC-07342 returned 29 days in 1.62 s with one reference and a 284-character packet. The question about Soren’s flickering Miami monitor returned INC-07342 in 2.74 s with six references and 1,192 characters. Both matched the synthetic source. In earlier testing one request ended twice without the required function call. More specific prompts succeeded. Search results remain available locally even when generation fails.</p>
+<h2>Long chat context</h2>
+<p>A fact appeared after a long preface in the first of 61 exchanges. We changed the module number in 40 otherwise similar transcripts and asked for the old decision with a 1,800-character limit. The test looked for the fact in the actual assembled prompt.</p>
+<table><thead><tr><th>Check</th><th>Previous</th><th>Updated</th></tr></thead><tbody>
+<tr><td>Fact retained</td><td>0/40</td><td>40/40</td></tr>
+<tr><td>Exceeded limit</td><td>40/40</td><td>0/40</td></tr>
+<tr><td>Largest packed prompt</td><td>2,258 chars</td><td>1,789 chars</td></tr></tbody></table>
+<p>A separate live recall request returned Violet correctly in 1.18 s. The 40-case test measures whether the information reached the model. It does not establish a 100% answer rate. Settings controls the character budget. Run details shows how much was used, recent messages, excerpts and references. System wrapper text, audio, images and session state can add provider tokens beyond this packet.</p>
+<p>Verification included 31 local tests, the existing 17 browser checks and a new browser path for search, grouped counts, index selection, local diagram rendering and zoom. Data was synthetic throughout. Validate with representative questions from your own dataset before relying on these timings or hit rates.</p>
+</body></html>

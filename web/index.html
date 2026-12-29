@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prism · Gemini Live Sandbox</title>
+    <link rel="stylesheet" href="/web/style.css" />
+    <link rel="icon" href="/web/logo.svg" />
+    <script defer src="/assets/marked.js"></script>
+    <script defer src="/assets/purify.js"></script>
+    <script defer src="/assets/zip.js"></script>
+    <script defer src="/web/ui.js"></script>
+    <script defer src="/web/studio.js"></script>
+  </head>
+  <body>
+    <aside id="rail">
+      <div class="brand">
+        <img src="/web/logo.svg" alt="" />Prism <span>Sandbox</span>
+      </div>
+      <button id="fresh"><i data-i="plus"></i>New chat</button>
+      <nav>
+        <button id="chatNav" class="active">
+          <i data-i="messages-square"></i>Chat
+        </button>
+        <button id="dataNav">
+          <i data-i="database"></i>Search data
+        </button>
+        <button id="studio"><i data-i="folder-code"></i>Projects</button>
+        <button id="reports">
+          <i data-i="chart-no-axes-column"></i>Test reports
+        </button>
+        <a href="/docs" target="_blank" rel="noopener"
+          ><i data-i="book-open"></i>API docs<i data-i="arrow-up-right"></i
+        ></a>
+      </nav>
+      <div class="section">Recent chats</div>
+      <div id="recent"></div>
+      <div class="spacer"></div>
+      <section class="quota">
+        <div>
+          <i data-i="gauge"></i>Token usage<button
+            id="stats"
+            aria-label="Quota details"
+          >
+            <i data-i="info"></i>
+          </button>
+        </div>
+        <progress value="0" max="65000"></progress
+        ><small id="used">Checking budget…</small>
+      </section>
+      <button id="settings"><i data-i="settings"></i>Settings</button>
+    </aside>
+    <div id="veil"></div>
+    <main>
+      <header>
+        <button id="toggle" aria-label="Toggle sidebar">
+          <i data-i="panel-left"></i>
+        </button>
+        <span class="divider"></span><strong>Gemini 4 Live</strong>
+        <button id="status"><b></b><span>Checking</span></button>
+        <button id="details">
+          <i data-i="activity"></i><span>Run details</span>
+        </button>
+      </header>
+      <section id="workspace">
+        <div id="welcome">
+          <canvas id="ribbon" aria-hidden="true"></canvas>
+          <h1>What would you like to test?</h1>
+        </div>
+        <div id="thread" role="log" aria-live="polite"></div>
+        <div id="dock">
+          <div id="composer">
+            <div id="preview" hidden></div>
+            <textarea
+              id="prompt"
+              rows="2"
+              placeholder="Ask anything, paste an image, or drop a file..."
+              aria-label="Message Gemini"
+            ></textarea>
+            <div class="bar">
+              <button id="attach" title="Attach an image or document">
+                <i data-i="paperclip"></i>Attach
+              </button>
+              <input
+                type="file"
+                hidden
+                id="file"
+                accept="image/png,image/jpeg,image/webp,.pdf,.txt,.md,.py,.js,.ts,.csv,.json,.html,.css,.sql,.mmd"
+              />
+              <span class="divider"></span>
+              <label id="picker"
+                ><i data-i="sparkles"></i><span>Auto</span
+                ><i data-i="chevron-down"></i>
+                <select id="mode" aria-label="Task mode">
+                  <option>Auto</option>
+                  <option>Build project</option>
+                  <option>Scan image</option>
+                  <option>Python</option>
+                  <option>Mermaid</option>
+                  <option>JSON</option>
+                  <option>Summarize</option>
+                </select></label
+              >
+              <button id="preferences" aria-label="Request options">
+                <i data-i="sliders-horizontal"></i>
+              </button>
+              <button id="send" aria-label="Send message">
+                <i data-i="arrow-up"></i>
+              </button>
+            </div>
+          </div>
+          <div id="presets"></div>
+          <div id="notice" role="status"></div>
+        </div>
+      </section>
+    </main>
+    <dialog id="panel">
+      <div class="heading">
+        <h2></h2>
+        <button id="close" aria-label="Close"><i data-i="x"></i></button>
+      </div>
+      <div id="inside"></div>
+    </dialog>
+  </body>
+</html>

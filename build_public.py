@@ -1,0 +1,50 @@
+"""Produce a credential-free, static, bring-your-own-key site."""
+import shutil
+from pathlib import Path
+import json
+import re
+
+out=Path("public-site/dist")
+out.mkdir(parents=True,exist_ok=True)
+source=Path("web")
+mods=Path("node_modules")
+for directory in ["web","icons","assets"]:
+    (out/directory).mkdir(exist_ok=True)
+for file in source.iterdir():
+    if file.suffix in {".html",".css",".js",".svg"} and file.name not in {"docs.html","docs.js","index.html"}:
+        shutil.copyfile(file,out/"web"/file.name)
+shutil.copyfile("hosted.js",out/"web/hosted.js")
+html=(source/"index.html").read_text(encoding="utf8")
+html=html.replace('src="/web/ui.js"','src="/assets/mermaid.js"></script><script defer src="/web/ui.js"></script><script defer src="/web/hosted.js"')
+html=html.replace('href="/docs"', 'href="https://github.com/vaibhavkr2008/Prism#api"').replace("Sandbox</span>","Beta</span>")
+html=html.replace("What would you like to test?","What would you like to build?")
+html=html.replace('<button id="details">','<a id="getBeta" href="https://github.com/vaibhavkr2008/Prism/releases/tag/v0.1.0-beta.1">Download beta</a><button id="details">')
+html=html.replace('<button id="fresh">','<button id="connectKey"><i data-i="key-round"></i>Connect Gemini</button><button id="fresh">')
+html=html.replace('<button id="dataNav">','<button hidden id="dataNav">')
+html=html.replace('name="viewport"', 'name="referrer" content="no-referrer"><meta name="viewport"')
+html=html.replace('placeholder="Ask anything, paste an image, or drop a file..."','placeholder="Ask Prism, paste an image or describe an app..."')
+html=html.replace('What would you like to test?', 'What would you like to build?')
+html=html.replace('target="_blank" rel="noopener"','target="_blank" rel="noopener"')
+(out/"index.html").write_text(html,encoding="utf8")
+with (out/"web/style.css").open("a",encoding="utf8") as f:
+    f.write("""
+#connectKey{color:#6941db;background:#ece7ff;margin-bottom:10px;justify-content:center}
+#getBeta{color:#6845d9;font-size:14px;font-weight:600;white-space:nowrap;margin-left:auto}
+#details{margin-left:0}
+#webKey{width:100%;display:block;margin:15px 0}
+#connectNow,#disconnect{margin:10px 0}
+#inside a{color:#5937ce;margin:10px 0}
+#dataNav,.quota{display:none}
+@media(max-width:650px){#getBeta{display:none} #details{margin-left:auto}}
+""")
+paths={"zip.js":"fflate/umd/index.js","mermaid.js":"mermaid/dist/mermaid.min.js"}
+sandbox=Path("sandbox.py").read_text()
+for path,asset in re.findall(r'"([^"]+\.(?:woff2|js))":\s*"([^"]+)"',sandbox):
+    paths[path]=asset
+for file,rel in paths.items():
+    shutil.copyfile(mods/rel,out/"assets"/file)
+icons=mods/"lucide-static"/"icons"
+for file in icons.glob("*.svg"):
+    if file.stem in html or any(file.stem in code for code in [(source/"ui.js").read_text(encoding="utf-8"),(source/"studio.js").read_text(encoding="utf-8")]):
+        shutil.copyfile(file,out/"icons"/file.name)
+print("Static beta assets",len(list((out/"assets").iterdir())))
