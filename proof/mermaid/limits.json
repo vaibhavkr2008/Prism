@@ -1,0 +1,49 @@
+[
+  {
+    "requested": 1200,
+    "status": 200,
+    "chars": 14052,
+    "nodes": 1200,
+    "edges": 1199,
+    "exact": true,
+    "ms": 21091
+  },
+  {
+    "requested": 1350,
+    "status": 200,
+    "chars": 16002,
+    "nodes": 1350,
+    "edges": 1349,
+    "exact": true,
+    "ms": 23805
+  },
+  {
+    "requested": 1501,
+    "status": 200,
+    "chars": 17965,
+    "nodes": 1501,
+    "edges": 1500,
+    "exact": false,
+    "ms": 27851
+  },
+  {
+    "requested": 1500,
+    "status": 200,
+    "chars": 17952,
+    "nodes": 1500,
+    "edges": 1499,
+    "exact": true,
+    "ms": 27661,
+    "attempt": 1
+  },
+  {
+    "requested": 1501,
+    "status": 200,
+    "chars": 17965,
+    "nodes": 1501,
+    "edges": 1500,
+    "exact": true,
+    "ms": 29171,
+    "attempt": 2
+  }
+]

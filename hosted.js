@@ -4,6 +4,7 @@ window.PrismWeb=(()=>{
   let key="",latestUsage=null,active=0
   const open=()=>{
     show("Connect Gemini",'<p>Your browser sends requests directly to Google. The key is held in this tab until cleared or reloaded. Prompts and saved projects stay in browser storage and are sent to Gemini when used. Use a dedicated test key.</p><input id="webKey" autocomplete="off" type="password" aria-label="Gemini API key" placeholder="Paste your Gemini API key"><button id="connectNow">Connect</button><button id="disconnect">Clear key</button><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Get a Gemini key</a>')
+    panel.addEventListener("close",()=>{if($("webKey"))$("webKey").value=""},{once:true})
     $("connectNow").onclick=()=>{
       if(!$("webKey").value.trim())return
       key=$("webKey").value.trim()
@@ -56,7 +57,7 @@ window.PrismWeb=(()=>{
   async function render(source){
     if(!window.mermaid)throw Error("Mermaid failed to load.")
     if(source.length>50000||/^\s*(?:---|%%\{|click\b)|<\s*\/?\s*[A-Za-z]|url\s*\(/im.test(source))throw Error("Use plain Mermaid under 50,000 characters.")
-    mermaid.initialize({startOnLoad:false,securityLevel:"strict",maxEdges:1500,flowchart:{htmlLabels:false}})
+    mermaid.initialize({startOnLoad:false,securityLevel:"strict",maxEdges:1500,maxTextSize:50000,flowchart:{htmlLabels:false}})
     const {svg}=await mermaid.render("chart"+crypto.randomUUID().replaceAll("-",""),source)
     return {mermaid:source,svg,cache:"off",sources:[]}
   }
@@ -105,7 +106,7 @@ window.PrismWeb=(()=>{
     nav.setAttribute('aria-hidden','true')
     $("file").title="Use images, text, CSV and source files."
     $("getBeta").textContent="Windows beta"
-    $("getBeta").href="https://github.com/vaibhavkr2008/Prism/releases/tag/v0.1.0-beta.1"
+    $("getBeta").href="https://github.com/vaibhavkr2008/Prism/releases/tag/v0.1.0-beta.2"
     $("connectKey").onclick=open
     $("dataNav").disabled=true
     $("status").onclick=open
@@ -117,7 +118,7 @@ window.PrismWeb=(()=>{
     $("settings").onclick=$("preferences").onclick=()=>{
       show("Settings",'<p>Storage is local to this browser. Chats and project files used for requests go directly to Google. Windows includes the local dataset index, PDF reader and quota controls.</p><label>System instructions<textarea id="pins"></textarea></label><button id="applyPrefs">Save settings</button><button id="showKey">Manage Gemini key</button><button id="wipeChat">Delete current chat</button>')
       $("pins").value=prefs.pins
-      $("applyPrefs").onclick=()=>{prefs.pins=$("pins").value;localStorage.setItem("prefs",JSON.stringify(prefs));panel.close()}
+      $("applyPrefs").onclick=()=>{if(containsCredential($("pins").value))return alert("Remove the API key before saving.");prefs.pins=$("pins").value;localStorage.setItem("prefs",JSON.stringify(prefs));panel.close()}
       $("showKey").onclick=()=>{panel.close();open()}
       $("wipeChat").disabled=!current
       $("wipeChat").onclick=()=>{if(busy||!confirm("Delete this chat and its local attachments?"))return
@@ -127,5 +128,6 @@ window.PrismWeb=(()=>{
 
     refresh()
   })
-  return {connected:()=>Boolean(key),connect:open,request}
+  window.addEventListener("pagehide",()=>{key="";if($("webKey"))$("webKey").value=""})
+  return {containsKey:value=>Boolean(key && value.includes(key)),connected:()=>Boolean(key),connect:open,request}
 })()

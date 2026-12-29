@@ -1,0 +1,42 @@
+test_context (test_adapter.Tests.test_context) ... ok
+test_quota (test_adapter.Tests.test_quota) ... ok
+test_reindex_and_session_scope (test_adapter.Tests.test_reindex_and_session_scope) ... ok
+test_schema_retry (test_adapter.Tests.test_schema_retry) ... ok
+test_unsupported_converse_tools (test_adapter.Tests.test_unsupported_converse_tools) ... ok
+test_content_policy (test_runtime.RuntimeContract.test_content_policy) ... ok
+test_conversation_with_retention (test_runtime.RuntimeContract.test_conversation_with_retention) ... ok
+test_converse_stream (test_runtime.RuntimeContract.test_converse_stream) ... ok
+test_invalid_event (test_runtime.RuntimeContract.test_invalid_event) ... ok
+test_local_invoke (test_runtime.RuntimeContract.test_local_invoke) ... ok
+test_native_formats (test_runtime.RuntimeContract.test_native_formats) ... ok
+test_assets (test_sandbox.SandboxTests.test_assets) ... ok
+test_cross_site_post_and_status (test_sandbox.SandboxTests.test_cross_site_post_and_status) ... ok
+test_diagrams_forward_request (test_sandbox.SandboxTests.test_diagrams_forward_request) ... ok
+test_image_forwarded_only_on_attached_turn (test_sandbox.SandboxTests.test_image_forwarded_only_on_attached_turn) ... ok
+test_images (test_sandbox.SandboxTests.test_images) ... ok
+test_invalid_image_requests_never_reach_provider (test_sandbox.SandboxTests.test_invalid_image_requests_never_reach_provider) ... ok
+test_pdf_extraction (test_sandbox.SandboxTests.test_pdf_extraction) ... ok
+test_unreadable_pdfs (test_sandbox.SandboxTests.test_unreadable_pdfs) ... ok
+test_validation_and_context_overflow (test_sandbox.SandboxTests.test_validation_and_context_overflow) ... ok
+test_wrong_image (test_sandbox.SandboxTests.test_wrong_image) ... ok
+test_budget_errors (test_scale.Scale.test_budget_errors) ... ok
+test_context_metadata_and_limits (test_scale.Scale.test_context_metadata_and_limits) ... ok
+test_context_retrieval (test_scale.Scale.test_context_retrieval) ... ok
+test_file_types_and_groups (test_scale.Scale.test_file_types_and_groups) ... ok
+test_invalid_id_and_multiple_records (test_scale.Scale.test_invalid_id_and_multiple_records) ... ok
+test_local_renderer (test_scale.Scale.test_local_renderer) ... ok
+test_project_and_session_access (test_scale.Scale.test_project_and_session_access) ... ok
+test_records (test_scale.Scale.test_records) ... ok
+test_unicode_and_large_message (test_scale.Scale.test_unicode_and_large_message) ... ok
+test_local_queue (test_throughput.Tests.test_local_queue) ... ok
+test_parallel_and_deduplication (test_throughput.Tests.test_parallel_and_deduplication) ... ok
+test_python_and_cache (test_throughput.Tests.test_python_and_cache) ... ok
+test_redis_queue (test_throughput.Tests.test_redis_queue) ... ok
+test_reservations_and_expiry (test_throughput.Tests.test_reservations_and_expiry) ... ok
+test_upstream_throttle_retry_once (test_throughput.Tests.test_upstream_throttle_retry_once) ... ok
+test_wait_release_and_429 (test_throughput.Tests.test_wait_release_and_429) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 8.293s
+
+OK

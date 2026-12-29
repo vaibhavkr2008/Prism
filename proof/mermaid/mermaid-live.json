@@ -1,0 +1,53 @@
+[
+  {
+    "requested": 25,
+    "status": 200,
+    "chars": 267,
+    "nodes": 25,
+    "edges": 24,
+    "exact": true,
+    "ms": 5381
+  },
+  {
+    "requested": 100,
+    "status": 200,
+    "chars": 953,
+    "nodes": 100,
+    "edges": 99,
+    "exact": true,
+    "ms": 6216
+  },
+  {
+    "requested": 250,
+    "status": 200,
+    "chars": 3101,
+    "nodes": 250,
+    "edges": 249,
+    "exact": true,
+    "ms": 8627
+  },
+  {
+    "requested": 500,
+    "status": 200,
+    "chars": 5452,
+    "nodes": 500,
+    "edges": 499,
+    "exact": true,
+    "ms": 13236
+  },
+  {
+    "requested": 1000,
+    "status": 200,
+    "chars": 11452,
+    "nodes": 1000,
+    "edges": 999,
+    "exact": true,
+    "ms": 22725
+  },
+  {
+    "requested": 1501,
+    "status": 502,
+    "error": "Output failed validation twice.",
+    "ms": 46504
+  }
+]

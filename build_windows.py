@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 
 ROOT=Path(__file__).parent
-args=[sys.executable,"-m","PyInstaller","--clean","--noconfirm","--windowed","--onefile","--name","Prism",
+args=[sys.executable,"-m","PyInstaller","--clean","--noconfirm","--windowed","--onefile","--name","Prism","--icon","web/prism.ico",
       "--collect-all","fastembed","--collect-all","onnxruntime","--copy-metadata","fastembed",
       "--collect-data","jsonschema_specifications","--collect-data","tiktoken","--hidden-import","websockets.sync.client",
       "--exclude-module","boto3","--exclude-module","botocore","--exclude-module","torch","--exclude-module","pytest"]

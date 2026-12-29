@@ -1,0 +1,28 @@
+{
+  "roadmap": {
+    "prompt": "Roadmap to become a data analyst at MongoDB",
+    "mode": "Auto",
+    "counts": "15 nodes \u00b7 14 edges \u00b7 466 characters",
+    "details": "Mermaid \u00b7 5036 ms"
+  },
+  "scan": {
+    "crate": true,
+    "quantity": true,
+    "details": "Scan image \u00b7 3077 ms"
+  },
+  "project": {
+    "zip": [
+      "index.html",
+      "clock.js"
+    ],
+    "reloaded": true,
+    "utc": true
+  },
+  "search": {
+    "rows": 19000,
+    "source": "INC-07342",
+    "city": true,
+    "days": true,
+    "issue": true
+  }
+}

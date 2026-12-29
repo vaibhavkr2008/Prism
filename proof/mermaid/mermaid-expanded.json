@@ -1,0 +1,63 @@
+[
+  {
+    "shape": "tree",
+    "requested": 502,
+    "chars": 6478,
+    "nodes": 502,
+    "edges": 501,
+    "svg_bytes": 733894,
+    "ms": 4647
+  },
+  {
+    "shape": "tree",
+    "requested": 750,
+    "chars": 9950,
+    "nodes": 750,
+    "edges": 749,
+    "svg_bytes": 1094465,
+    "ms": 6970
+  },
+  {
+    "shape": "tree",
+    "requested": 1000,
+    "chars": 13450,
+    "nodes": 1000,
+    "edges": 999,
+    "svg_bytes": 1459661,
+    "ms": 8532
+  },
+  {
+    "shape": "tree",
+    "requested": 1501,
+    "chars": 20965,
+    "nodes": 1501,
+    "edges": 1500,
+    "svg_bytes": 2199594,
+    "ms": 9016
+  },
+  {
+    "shape": "tree",
+    "requested": 1502,
+    "chars": 20980,
+    "error": "Edge limit exceeded. 1500 edges found, but the limit is 1500.\n\nInitialize mermaid with maxEdges set to a higher number to allow more edges.\nYou cannot",
+    "ms": 3773
+  },
+  {
+    "shape": "chain",
+    "requested": 750,
+    "chars": 10280,
+    "nodes": 750,
+    "edges": 749,
+    "svg_bytes": 1077872,
+    "ms": 7577
+  },
+  {
+    "shape": "chain",
+    "requested": 1000,
+    "chars": 13780,
+    "nodes": 1000,
+    "edges": 999,
+    "svg_bytes": 1436155,
+    "ms": 9371
+  }
+]

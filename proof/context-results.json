@@ -1,0 +1,44 @@
+{
+  "before": {
+    "retained": 0,
+    "max_characters": 2258,
+    "over_budget": 40
+  },
+  "after": {
+    "retained": 40,
+    "max_characters": 1789,
+    "over_budget": 0
+  },
+  "counts": 19000,
+  "missing": {
+    "passed": 20,
+    "n": 20,
+    "median_ms": 0.3
+  },
+  "two_keys": {
+    "passed": 20,
+    "n": 20,
+    "median_ms": 0.568
+  },
+  "vague": {
+    "passed": 0,
+    "n": 20,
+    "median_ms": 9.721
+  },
+  "owner_omitted": {
+    "passed": 2,
+    "n": 20,
+    "median_ms": 10.856
+  },
+  "retrieved": {
+    "refs": [
+      {
+        "source": "tickets.csv",
+        "part": 7341,
+        "row": 7342,
+        "id": "INC-07342"
+      }
+    ],
+    "chars": 262
+  }
+}

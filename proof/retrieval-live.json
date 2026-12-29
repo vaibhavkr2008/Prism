@@ -1,0 +1,76 @@
+[
+  {
+    "question": "What is the resolution time for INC-07342 in days?",
+    "ms": 1624,
+    "status": 200,
+    "refs": [
+      {
+        "source": "tickets.csv",
+        "part": 7341,
+        "row": 7342,
+        "id": "INC-07342"
+      }
+    ],
+    "info": {
+      "budget": 24000,
+      "characters": 284,
+      "recent_messages": 0,
+      "excerpts": 0,
+      "references": 1,
+      "omitted_exchanges": 0
+    },
+    "result": "The resolution time for INC-07342 is 29 days."
+  },
+  {
+    "question": "Which ticket is Soren's monitor with a flickering backlight in Miami? Reply with the ticket ID.",
+    "ms": 2740,
+    "status": 200,
+    "refs": [
+      {
+        "source": "tickets.csv",
+        "part": 7341,
+        "row": 7342,
+        "id": "INC-07342"
+      },
+      {
+        "source": "tickets.csv",
+        "part": 7441,
+        "row": 7442,
+        "id": "INC-07442"
+      },
+      {
+        "source": "tickets.csv",
+        "part": 7791,
+        "row": 7792,
+        "id": "INC-07792"
+      },
+      {
+        "source": "tickets.csv",
+        "part": 7300,
+        "row": 7301,
+        "id": "INC-07301"
+      },
+      {
+        "source": "tickets.csv",
+        "part": 7310,
+        "row": 7311,
+        "id": "INC-07311"
+      },
+      {
+        "source": "tickets.csv",
+        "part": 7303,
+        "row": 7304,
+        "id": "INC-07304"
+      }
+    ],
+    "info": {
+      "budget": 24000,
+      "characters": 1192,
+      "recent_messages": 0,
+      "excerpts": 0,
+      "references": 6,
+      "omitted_exchanges": 0
+    },
+    "result": "INC-07342"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "chars": 50000,
+    "nodes": 2,
+    "edges": 1,
+    "svg_bytes": 12636,
+    "ms": 3373,
+    "test": "two nodes padded with a comment"
+  },
+  {
+    "chars": 50001,
+    "error": "Mermaid source exceeds 50,000 UTF-16 units. Split the diagram.",
+    "ms": 0,
+    "test": "two nodes padded with a comment"
+  },
+  {
+    "chars": 20965,
+    "nodes": 1501,
+    "edges": 1500,
+    "svg_bytes": 2199594,
+    "ms": 8948,
+    "test": "1501-node synthetic tree"
+  },
+  {
+    "chars": 20980,
+    "error": "Edge limit exceeded. 1500 edges found, but the limit is 1500.\n\nInitialize mermaid with maxEdges set to a higher number to allow more edges.\nYou cannot",
+    "ms": 2792,
+    "test": "1502-node synthetic tree"
+  }
+]

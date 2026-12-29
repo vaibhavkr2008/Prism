@@ -19,17 +19,23 @@ th:first-child,td:first-child{text-align:left}th{background:#f6f5fc}code{white-s
 <body>
 <a href="/">Prism sandbox</a>
 <h1>Diagram size, record search and context recall</h1>
-<article>Gemini produced an exact <strong>1,000-node</strong> flowchart. The local renderer handled <strong>1,500 edges</strong>. The search benchmark used <strong>19,000 synthetic tickets</strong> stored in the local project prism19k.</article>
+<article>Gemini produced an exact <strong>1,501-node</strong> flowchart. The local renderer handled <strong>1,500 edges</strong>. The search benchmark used <strong>19,000 synthetic tickets</strong> stored in the local project prism19k.</article>
 <h2>How large a diagram can I make?</h2>
 <p>For each size, Gemini had to write the complete source for a four-way tree with numbered nodes. The check compared every node ID and directed edge in the rendered SVG with the expected sets. Times include generation, validation and rendering.</p>
-<table><thead><tr><th>Requested nodes</th><th>Verified edges</th><th>Time</th><th>Result</th></tr></thead><tbody>
+<table><thead><tr><th>Requested nodes</th><th>Rendered edges</th><th>Time</th><th>Result</th></tr></thead><tbody>
 <tr><td>25</td><td>24</td><td>5.38 s</td><td>Exact</td></tr>
 <tr><td>100</td><td>99</td><td>6.22 s</td><td>Exact</td></tr>
 <tr><td>250</td><td>249</td><td>8.63 s</td><td>Exact</td></tr>
 <tr><td>500</td><td>499</td><td>13.24 s</td><td>Exact</td></tr>
 <tr><td>1,000</td><td>999</td><td>22.73 s</td><td>Exact</td></tr>
-<tr><td>1,501</td><td>—</td><td>46.50 s</td><td>Failed twice</td></tr></tbody></table>
-<p>One measured run per size. The largest successful source had 11,452 characters. The failure yielded a validation error. Its cause is unresolved. These were simple trees with short labels. Dense graphs, long labels, and different diagram types may reach layout or output limits earlier. A first measurement script read the wrong SVG ID component. The displayed results come from the corrected rerun.</p>
+<tr><td>1,501</td><td>—</td><td>46.50 s</td><td>Failed twice</td></tr>
+<tr><td>1,200</td><td>1,199</td><td>21.09 s</td><td>Exact</td></tr>
+<tr><td>1,350</td><td>1,349</td><td>23.81 s</td><td>Exact</td></tr>
+<tr><td>1,501</td><td>1,500</td><td>27.85 s</td><td>Wrong connection</td></tr>
+<tr><td>1,500</td><td>1,499</td><td>27.66 s</td><td>Exact</td></tr>
+<tr><td>1,501</td><td>1,500</td><td>29.17 s</td><td>Exact</td></tr>
+</tbody></table>
+<p>Results above 1,000 include the earlier validation failure and a fresh series. The largest exact source used 17,965 ASCII characters. A separate run at the same size rendered with the wrong parent for the last node. These short numeric tree labels keep the example compact. Detailed roadmaps can reach source or layout limits earlier.</p>
 <p><strong>Local rendering.</strong> The original 500-edge limit accepted a 501-node tree and rejected a 502-node tree. The upgraded renderer accepted a 1,501-node tree with 1,500 edges in 9.02 s and rejected the 1,502-node tree. A 1,000-node linear chain also rendered in 9.37 s. Source is capped at 50,000 UTF-16 units with a 25-second renderer timeout.</p>
 <p>Select Mermaid and paste source starting with <code>flowchart TD</code> for local rendering. Click the preview to zoom. For 19,000 records, count groups first, graph the relationships between groups, and use individual diagrams for drill-down.</p>
 <h2>How will search work on 19,000 entries?</h2>

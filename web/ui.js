@@ -14,45 +14,6 @@ function icons() {
     );
 }
 
-// A continuous family of curves forms the translucent ribbon above the composer.
-function ribbon() {
-  const canvas = $("ribbon"),
-    ctx = canvas.getContext("2d");
-  canvas.width = 1500;
-  canvas.height = 510;
-  ctx.scale(2.5, 2.5);
-  const grad = ctx.createLinearGradient(58, 0, 536, 0);
-  [
-    "#9bcfff00",
-    "#6cbbff",
-    "#8582ff",
-    "#7548f8",
-    "#9f4dfa",
-    "#eb8ada",
-    "#f6a6ea00",
-  ].forEach((v, i) => grad.addColorStop(i / 6, v));
-  ctx.strokeStyle = grad;
-  for (let j = 0; j < 125; j++) {
-    const t = j / 124;
-    ctx.beginPath();
-    for (let x = 0; x < 601; x += 1.5) {
-      const u = (x - 300) / 92;
-      const edge = Math.exp(-Math.pow(u / 2.07, 4));
-      const y =
-        112 +
-        edge *
-          (41 * Math.sin(u * 2.05 - 2.8 * t + 1.18) +
-            25 * Math.cos(2.35 * u + 2.6 * t) +
-            43 * (t - 0.5) +
-            9 * Math.sin(4 * t + u));
-      ctx.lineTo(x, y);
-    }
-    ctx.lineWidth = 0.72;
-    ctx.globalAlpha = 0.27 + 0.44 * Math.pow(Math.cos(t * Math.PI), 6);
-    ctx.stroke();
-  }
-}
-ribbon();
 const tasks = [
   [
     "Scan image",
@@ -160,6 +121,16 @@ tasks.forEach(([label, name, color, bg, task, starter]) => {
   };
   $("presets").append(btn);
 });
+$("roadmap").onclick = () => {
+  selectMode("Mermaid");
+  input.value = "Roadmap to become a data analyst at MongoDB";
+  resize();
+  input.focus();
+};
+function containsCredential(value) {
+  return /(?:AQ\.|AIza)[\w-]{30,}|(?:gh[pousr]_|github_pat_)[\w-]{28,}/.test(value)
+    || window.PrismWeb?.containsKey(value);
+}
 function offline(message) {
   $("notice").textContent = message;
 }
@@ -332,6 +303,7 @@ async function attach(file) {
         throw Error("Choose a file under 20,000 characters.");
     } else throw Error("Use PNG, JPG, WebP, PDF, or a text or code file.");
     if (version !== uploadVersion) return;
+    if (containsCredential(item.name) || containsCredential(item.text || "")) throw Error("Remove API keys from files before attaching.");
     attachment = item;
     $("preview").hidden = false;
     $("preview").innerHTML =
@@ -438,7 +410,26 @@ function display(turn, chat) {
         }
       }
       img.onkeydown=e=>{if(e.key==="Enter")img.click()}
-      reply.append(img);
+      const diagramBar = document.createElement("div");
+      diagramBar.className = "diagramBar";
+      const graph = new DOMParser().parseFromString(turn.svg, "image/svg+xml");
+      const nodeCount = graph.querySelectorAll(".node").length;
+      const edgeCount = graph.querySelectorAll(".flowchart-link").length;
+      const summary = document.createElement("span");
+      summary.textContent = (nodeCount ? nodeCount + " nodes · " + edgeCount + " edges · " : "") +
+        turn.answer.length.toLocaleString() + " characters";
+      const toggleSource = document.createElement("button");
+      toggleSource.textContent = "View source";
+      toggleSource.setAttribute("aria-expanded", "false");
+      text.hidden = true;
+      toggleSource.onclick = () => {
+        text.hidden = !text.hidden;
+        img.hidden = !text.hidden;
+        toggleSource.textContent = text.hidden ? "View source" : "View diagram";
+        toggleSource.setAttribute("aria-expanded", String(!text.hidden));
+      };
+      diagramBar.append(summary, toggleSource);
+      reply.append(diagramBar, img);
     }
     if (["Python", "JSON", "Mermaid"].includes(turn.task)) {
       const pre = document.createElement("pre");
@@ -608,6 +599,13 @@ async function send() {
     offline("Type a message or attach a file.");
     return;
   }
+  if (containsCredential(prompt) || containsCredential(item?.text || "") || containsCredential(item?.name || "")) {
+    offline("Remove the API key from your message or attachment before sending.");
+    return;
+  }
+  if (task === "Auto" && !item && /^(?:(?:please )?(?:make|draw|create|generate|give me) (?:me )?(?:a )?)?(?:roadmap (?:for|to)\b|(?:a )?mermaid diagram\b)/i.test(prompt)) {
+    task = "Mermaid";
+  }
   if (task === "Scan image" && !item?.data) {
     offline("Attach a PNG, JPG or WebP to scan.");
     return;
@@ -663,6 +661,7 @@ async function send() {
       ).catch(() => {});
     const out = await api(url, body);
     t.answer = out.mermaid || out.choices[0].message.content;
+    if(containsCredential(t.answer)){t.answer="";throw Error("Response withheld because it contains a possible key.")}
     if(t.task==="Build project"){
       t.proposal=parseProposal(t.answer)
       t.answer=t.proposal.summary
@@ -809,6 +808,7 @@ $("preferences").onclick = $("settings").onclick = () => {
   );
   for (const k in prefs) $(k).value = prefs[k];
   $("download").onclick = () => {
+    if (containsCredential($("project").value) || containsCredential($("pins").value)) return alert("Remove the key from your instructions.");
     for (const k in prefs) if (!$(k).reportValidity()) return;
     for (const k in prefs)
       prefs[k] = $(k).type === "number" ? Number($(k).value) : $(k).value;
@@ -843,6 +843,7 @@ $("dataNav").onclick=()=>{
     '<details><summary>Import CSV or JSONL</summary><p>Enter your project name above. Import replaces a matching filename. Embeddings run locally.</p><input id="recordsFile" type="file" accept=".csv,.jsonl,.ndjson"><label>ID column<input id="keyField" value="id"></label><button id="indexFile">Index records</button></details>')
   $("indexFile").onclick=async()=>{
     if(!dataset.reportValidity())return
+    if(containsCredential(dataset.value))return alert("Remove the key from the index name.")
     const file=$("recordsFile").files[0]
     if(!file){results.textContent="Choose a CSV or JSONL file.";return}
     const params=new URLSearchParams({project:dataset.value,filename:file.name,key:$("keyField").value})
@@ -858,6 +859,7 @@ $("dataNav").onclick=()=>{
   const results=$("matches"),dataset=$("dataset"),term=$("term"),group=$("group")
   async function run(count){
     if(!dataset.reportValidity())return
+    if([term.value,dataset.value,group.value].some(containsCredential))return alert("Remove the API key before searching.")
     if(!count&&!term.value.trim()){term.focus();return}
     results.textContent="Searching…"
     const start=performance.now()
@@ -879,6 +881,7 @@ $("dataNav").onclick=()=>{
   term.onkeydown=e=>{if(e.key==="Enter")run(false)}
   $("useIndex").onclick=()=>{
     if(!dataset.reportValidity())return
+    if(containsCredential(dataset.value))return alert("Remove the key from the index name.")
     prefs.project=dataset.value
     localStorage.setItem("prefs",JSON.stringify(prefs));sidebar()
     panel.close()

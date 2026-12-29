@@ -54,6 +54,7 @@ function openStudio(turn=null){
       e.preventDefault()
       const name=e.target.querySelector("input").value.trim()
       if(!name)return
+      if(containsCredential(name))return alert("Remove the key from this name.")
       const id=crypto.randomUUID()
       projects.list.push({id,name,notes:"",files:{},versions:[]})
       projects.active=id
@@ -94,11 +95,12 @@ function openStudio(turn=null){
     $("before").remove()
     hint.textContent="Save edits before switching files. Project notes accompany chat requests. Build project sends the saved files too."
     $("notes").value=p.notes
-    $("saveNotes").onclick=()=>{p.notes=$("notes").value;persistProjects();hint.textContent="Memory saved."}
-    $("saveWork").onclick=()=>{snapshot();p.files[picker.value]=editor.value;persistProjects();hint.textContent="File saved."}
+    $("saveNotes").onclick=()=>{if(containsCredential($("notes").value))return alert("Remove the API key from project memory.");p.notes=$("notes").value;persistProjects();hint.textContent="Memory saved."}
+    $("saveWork").onclick=()=>{if(containsCredential(editor.value))return alert("Remove the API key before saving.");snapshot();p.files[picker.value]=editor.value;persistProjects();hint.textContent="File saved."}
     $("addFile").onclick=()=>{
       const name=prompt("Relative file path, e.g. src/index.js")
       if(!name)return
+      if(containsCredential(name))return alert("Remove the key from this name.")
       if(!safeName(name)||paths.some(x=>x.toLowerCase()===name.toLowerCase())){hint.textContent="Use a unique relative path with letters, digits and simple punctuation.";return}
       snapshot();p.files[name]="";reopen();$("workFile").value=name;$("workFile").onchange()
     }
@@ -109,6 +111,7 @@ function openStudio(turn=null){
       projects.list=projects.list.filter(x=>x!==p);projects.active=null;reopen()
     }
     $("buildNow").onclick=()=>{
+      if(containsCredential($("notes").value)||containsCredential(editor.value))return alert("Remove the key before building.")
       p.notes=$("notes").value
       if(picker.value&&editor.value!==docs[picker.value]){snapshot();docs[picker.value]=editor.value}
       persistProjects();panel.close();document.body.classList.remove("open")

@@ -25,6 +25,7 @@ def launch():
 
 def main():
     root=Tk()
+    root.iconbitmap(str(Path(__file__).parent / "web" / "prism.ico"))
     root.title("Prism · Windows beta")
     root.resizable(False,False)
     box=ttk.Frame(root,padding=24)

@@ -1,0 +1,50 @@
+// Offline regression. A random placeholder is used and no provider traffic is allowed.
+import assert from 'node:assert/strict'
+import {chromium} from 'playwright-core'
+import {randomUUID} from 'node:crypto'
+const browser=await chromium.launch({channel:'msedge'})
+const page=await browser.newPage({viewport:{width:1440,height:940}})
+const errors=[]
+const fake='sentinel-'+randomUUID()
+const origin=process.env.PRISM_URL||'http://127.0.0.1:8788'
+let attempts=0
+page.on('pageerror',e=>errors.push(e.message))
+page.on("websocket",socket=>{if(socket.url().includes("googleapis.com")||socket.url().includes(fake))attempts++})
+page.on('request',r=>{if(r.url().includes(fake)||(r.postData()||'').includes(fake))attempts++})
+page.setDefaultTimeout(24000)
+try{
+ await page.goto(origin,{waitUntil:"networkidle"})
+ await page.waitForFunction(()=>Boolean(window.PrismWeb))
+ await page.waitForFunction(()=>typeof document.getElementById("connectKey")?.onclick==="function")
+ await page.click("#connectKey")
+ await page.fill("#webKey",fake)
+ await page.keyboard.press("Escape")
+ await page.waitForFunction(()=>!document.querySelector("dialog").open)
+ await page.waitForFunction(()=>!document.querySelector("#webKey")?.value)
+ await page.click("#connectKey")
+ await page.fill("#webKey",fake)
+ await page.click("#connectNow")
+ assert.equal(await page.inputValue("#webKey"),"")
+ await page.fill("#prompt","Test key "+fake)
+ await page.click("#send")
+ assert.match(await page.innerText("#notice"),/key/i)
+ assert.equal(await page.locator("#thread").evaluate(el=>el.children.length),0)
+ await page.fill("#prompt","")
+ await page.click("#roadmap")
+ assert.equal(await page.inputValue("#mode"),"Mermaid")
+ await page.fill("#prompt","flowchart TD\nA-->B")
+ await page.click("#send")
+ await page.locator(".diagramBar").waitFor()
+ assert.match(await page.innerText(".diagramBar"),/2 nodes/)
+ await page.locator(".diagramBar button").click()
+ await page.locator("pre").waitFor()
+ assert.equal(await page.locator("img.chart").isVisible(),false)
+ await page.locator(".diagramBar button").click()
+ await page.locator("img.chart").waitFor()
+ assert.ok(await page.evaluate(()=>!JSON.stringify([localStorage,sessionStorage,document.body.innerText]).includes("sentinel-")))
+ await page.reload({waitUntil:'networkidle'})
+ assert.equal(await page.evaluate(()=>window.PrismWeb.connected()),false)
+ assert.equal(attempts,0)
+ assert.deepEqual(errors,[])
+ console.log("Password dismissal, prompt rejection, no sentinel in storage or requests, local rendering, source toggle, reload passed.")
+}finally{await browser.close()}

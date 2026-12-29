@@ -1,0 +1,22 @@
+{
+  "passed": [
+    "Local interactive API docs",
+    "Quota and request details",
+    "Persistent settings",
+    "Scan requires a file",
+    "Corrupt image rejected",
+    "Attachment preview",
+    "Remove attachment",
+    "Image sent without cache",
+    "Sanitized Markdown",
+    "Follow-up history and attachment scope",
+    "CSV and summary mode",
+    "Chat restored",
+    "Metadata-only report",
+    "Mobile width",
+    "Mobile sidebar",
+    "Sidebar dismissal",
+    "No page or HTTP errors"
+  ],
+  "errors": []
+}
