@@ -4,6 +4,12 @@
 
 These examples use a fresh browser profile and synthetic inputs. The model tests ran through the desktop service using Gemini Live. The public site uses each visitor's own credential. The public UI and Windows packaging tests use separate fixtures.
 
+## GitHub Pages
+
+[Launch Prism](https://vaibhavkr2008.github.io/Prism/) · [Deployment source](https://github.com/vaibhavkr2008/Prism/tree/dfe5fe9dcd46e6fff69af923fe825baa2c75a326/.github/workflows) · [Published file audit](pages-audit.json)
+
+The GitHub Pages build served the app under `/Prism/`. All 134 published paths matched the local static files byte for byte and passed the credential pattern checks. Desktop and mobile browser checks loaded the brand assets, fonts, icons and both report pages. The [privacy test](privacy.mjs) rendered Mermaid offline and tested a random credential marker. The [project test](../test_studio.mjs) used a simulated reply to exercise file review, reload, restore and ZIP export.
+
 ## From a sentence to a diagram
 
 > Roadmap to become a data analyst at MongoDB

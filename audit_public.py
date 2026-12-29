@@ -5,7 +5,6 @@ import json
 from pathlib import Path
 import re
 import subprocess
-from urllib.parse import urljoin
 from zipfile import ZipFile
 from concurrent.futures import ThreadPoolExecutor
 import httpx
@@ -73,21 +72,21 @@ def archive(path):
 
 
 def site(origin):
-    def check(url):
-        with httpx.Client(follow_redirects=True,timeout=35) as c:
-            res=c.get(urljoin(origin.rstrip("/")+"/",url.lstrip("/")))
-            res.raise_for_status()
-            path = url.lstrip("/") or "index.html"
-            local = Path("dist/pages") / path
-            expected=local.read_bytes()
-            served=res.content
-            if expected != served:
-                print("Remote content changed",path)
+    root = Path("dist/pages")
+    paths = [p for p in root.rglob("*") if p.is_file()]
+    # Keep the repository path in the origin. A leading slash drops /Prism/.
+    with httpx.Client(base_url=origin.rstrip("/") + "/", follow_redirects=True, timeout=35) as client:
+        def check(local):
+            name = local.relative_to(root).as_posix()
+            response = client.get("" if name == "index.html" else name)
+            response.raise_for_status()
+            if response.content != local.read_bytes():
+                print("Remote content changed", name)
                 return 1
-            return inspect(res.content)
-    paths=["/"]+["/"+p.relative_to("dist/pages").as_posix() for p in Path("dist/pages").rglob("*") if p.is_file() and p.name!="index.html"]
-    with ThreadPoolExecutor(6) as pool:
-        return {"urls":len(paths),"flagged":sum(pool.map(check,paths))}
+            return inspect(response.content)
+
+        with ThreadPoolExecutor(6) as pool:
+            return {"urls": len(paths), "flagged": sum(pool.map(check, paths))}
 
 
 if __name__=="__main__":

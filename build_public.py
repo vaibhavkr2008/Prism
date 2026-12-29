@@ -25,7 +25,9 @@ for name in ["ui.js", "studio.js", "logo.svg", "spectrum.svg", "style.css", "ver
         contents = contents.replace('"/web/', '"./web/')
         contents = contents.replace('href="/docs"', 'href="https://github.com/vaibhavkr2008/Prism#api"')
     (out / "web" / name).write_text(contents, encoding="utf8", newline="\n")
-shutil.copyfile("hosted.js",out/"web/hosted.js")
+(out / "web/hosted.js").write_text(
+    Path("hosted.js").read_text(encoding="utf8"), encoding="utf8", newline="\n"
+)
 html=(source/"index.html").read_text(encoding="utf8")
 html=html.replace('src="/web/ui.js"','src="/assets/mermaid.js"></script><script defer src="/web/ui.js"></script><script defer src="/web/hosted.js"')
 html=html.replace('href="/docs"', 'href="https://github.com/vaibhavkr2008/Prism#api"')
@@ -39,8 +41,8 @@ html=html.replace('placeholder="Ask anything, paste an image, or drop a file..."
 html=html.replace('What would you like to test?', 'What would you like to build?')
 # Document links resolve from the current project URL, including /Prism/.
 html = html.replace('="/web/', '="./web/').replace('="/assets/', '="./assets/')
-(out/"index.html").write_text(html,encoding="utf8")
-with (out/"web/style.css").open("a",encoding="utf8") as f:
+(out/"index.html").write_text(html,encoding="utf8",newline="\n")
+with (out/"web/style.css").open("a",encoding="utf8",newline="\n") as f:
     f.write("""
 #connectKey{color:#6941db;background:#ece7ff;margin-bottom:10px;justify-content:center}
 #getBeta{color:#6845d9;font-size:14px;font-weight:600;white-space:nowrap;margin-left:auto}

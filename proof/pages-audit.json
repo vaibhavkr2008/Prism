@@ -1,0 +1,18 @@
+{
+  "url": "https://vaibhavkr2008.github.io/Prism/",
+  "deployment_commit": "dfe5fe9dcd46e6fff69af923fe825baa2c75a326",
+  "checks": {
+    "git": {
+      "history_and_index": 224,
+      "flagged": 0
+    },
+    "static": {
+      "files": 134,
+      "flagged": 0
+    },
+    "public": {
+      "urls": 134,
+      "flagged": 0
+    }
+  }
+}

@@ -217,3 +217,19 @@ npm.cmd ci --ignore-scripts
 The Windows build uses PyInstaller, the installed Node executable and the static frontend dependencies. The GitHub Pages workflow deploys only the static files in `dist/pages/`. For a local preview, run `python -m http.server 8788 --bind 127.0.0.1 --directory dist/pages`. The same build works under a repository subpath. No provider credentials are required to build. For desktop browser checks set PRISM_URL to the running adapter and run `node test_studio.mjs`. For the public browser test set PRISM_WEB=1 and PRISM_URL to the site. The test simulates the model reply, edits the project, reloads, restores and checks both files in the exported ZIP.
 
 The live model sometimes omits the required function response. Retry with a smaller change or a more explicit request for the files and desired output. Monitor provider usage in Google AI Studio. No app-side setting increases a provider quota.
+
+## Verify GitHub Pages
+
+From a clean checkout run `npm ci --ignore-scripts` and `python build_public.py`. The workflow publishes the browser files in `dist/pages`. The app uses the visitor's key in the browser. Each website origin has its own browser storage.
+
+Run these checks with the project dependencies and Microsoft Edge installed.
+
+```powershell
+$env:PRISM_URL = 'https://vaibhavkr2008.github.io/Prism/'
+$env:PRISM_WEB = '1'
+node test_studio.mjs
+node proof/privacy.mjs
+python audit_public.py --origin $env:PRISM_URL
+```
+
+The last command compares the deployed files to the local build and checks common credential patterns. Wait for the latest [Pages deployment](https://github.com/vaibhavkr2008/Prism/actions/workflows/pages.yml) to finish before comparing revisions.
