@@ -4,14 +4,14 @@
 <h1 align="center">Prism</h1>
 <p align="center"><strong>Turn a prompt into a diagram, a searchable answer, or a project you can download.</strong></p>
 <p align="center">
-  <a href="https://prism-gemini-live-beta.softhaven8192.chatgpt.site/"><strong>Open the web beta</strong></a> &nbsp; · &nbsp;
+  <a href="https://vaibhavkr2008.github.io/Prism/"><strong>Open Prism on GitHub Pages</strong></a> &nbsp; · &nbsp;
   <a href="https://github.com/vaibhavkr2008/Prism/releases/download/v0.1.0-beta.2/Prism.exe">Windows x64</a> &nbsp; · &nbsp;
   <a href="lambda/README.md">AWS Lambda</a> &nbsp; · &nbsp;
   <a href="proof/README.md">Test evidence</a> &nbsp; · &nbsp;
   <a href="GUIDE.md">Developer guide</a>
 </p>
 
-[![Prism beta home with the roadmap shortcut, image scanning, code, diagrams and JSON](proof/screens/public.png)](https://prism-gemini-live-beta.softhaven8192.chatgpt.site/)
+[![Prism beta home with the roadmap shortcut, image scanning, code, diagrams and JSON](proof/screens/public.png)](https://vaibhavkr2008.github.io/Prism/)
 
 Prism connects to **Gemini 4 Live**. It asks the model to deliver a complete answer through a function call. You can use the result as text, JSON, source files, or a rendered diagram. The Windows adapter also exposes a local API and searches your own records.
 
@@ -54,7 +54,7 @@ At 1,501 nodes, an earlier request failed validation and another produced a vali
 
 | Where | What you can do | Start here |
 | --- | --- | --- |
-| **Browser** | Chat, attach images, generate diagrams, review project changes, keep local notes and download ZIPs | [Open Prism](https://prism-gemini-live-beta.softhaven8192.chatgpt.site/) and choose **Connect Gemini** |
+| **Browser** | Chat, attach images, generate diagrams, review project changes, keep local notes and download ZIPs | [Open Prism](https://vaibhavkr2008.github.io/Prism/) and choose **Connect Gemini** |
 | **Windows** | Add local retrieval, selectable PDF text, code and JSON checks, and local API endpoints | [Download the unsigned beta](https://github.com/vaibhavkr2008/Prism/releases/tag/v0.1.0-beta.2) and compare the [SHA-256 sums](https://github.com/vaibhavkr2008/Prism/releases/download/v0.1.0-beta.2/SHA256SUMS.txt) |
 | **Python** | Call the adapter from an existing application and set project, memory and context budgets | [Installation and examples](GUIDE.md#prism-sandbox) |
 | **AWS Lambda** | Integrate the supported Converse, InvokeModel and streaming operations through a private function | [Function ZIP](https://github.com/vaibhavkr2008/Prism/releases/download/v0.1.0-beta.2/Prism-Lambda.zip) · [Client ZIP](https://github.com/vaibhavkr2008/Prism/releases/download/v0.1.0-beta.2/Prism-client.zip) · [Compatibility matrix](lambda/README.md) |

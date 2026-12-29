@@ -75,27 +75,17 @@ def archive(path):
 def site(origin):
     def check(url):
         with httpx.Client(follow_redirects=True,timeout=35) as c:
-            res=c.get(urljoin(origin,url))
+            res=c.get(urljoin(origin.rstrip("/")+"/",url.lstrip("/")))
             res.raise_for_status()
             path = url.lstrip("/") or "index.html"
-            local = Path("public-site/dist") / path
+            local = Path("dist/pages") / path
             expected=local.read_bytes()
             served=res.content
-            if path.endswith(".html") and served!=expected:
-                # The hosting edge sometimes inserts its challenge script just before </body>.
-                # Always scan the complete response, including that script, for secrets.
-                original,sep,tail=expected.rpartition(b"</body>")
-                if sep and served.startswith(original) and served.endswith(sep+tail):
-                    addition=served[len(original):-len(sep+tail)]
-                    if (addition.startswith(b"<script>") and addition.endswith(b"</script>")
-                            and b"/cdn-cgi/challenge-platform" in addition
-                            and addition.count(b"<script>")==1):
-                        served=expected
             if expected != served:
                 print("Remote content changed",path)
                 return 1
             return inspect(res.content)
-    paths=["/"]+["/"+p.relative_to("public-site/dist").as_posix() for p in Path("public-site/dist").rglob("*") if p.is_file() and p.name!="index.html"]
+    paths=["/"]+["/"+p.relative_to("dist/pages").as_posix() for p in Path("dist/pages").rglob("*") if p.is_file() and p.name!="index.html"]
     with ThreadPoolExecutor(6) as pool:
         return {"urls":len(paths),"flagged":sum(pool.map(check,paths))}
 
@@ -106,7 +96,7 @@ if __name__=="__main__":
     cli.add_argument("--release",type=Path)
     cli.add_argument("--output",type=Path)
     args=cli.parse_args()
-    findings={"git":history(),"static":files(Path("public-site/dist"))}
+    findings={"git":history(),"static":files(Path("dist/pages"))}
     if args.release:
         manifest=args.release/"SHA256SUMS.txt"
         if inspect(manifest.read_bytes()):

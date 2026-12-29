@@ -1,6 +1,6 @@
 # Prism · First public beta
 
-[Open the web app](https://prism-gemini-live-beta.softhaven8192.chatgpt.site/) · [Project guide](https://github.com/vaibhavkr2008/Prism#install-the-windows-beta) · [Lambda setup](https://github.com/vaibhavkr2008/Prism/blob/main/lambda/README.md)
+[Open GitHub Pages](https://vaibhavkr2008.github.io/Prism/) · [Project guide](https://github.com/vaibhavkr2008/Prism/blob/main/GUIDE.md#install-the-windows-beta) · [Lambda setup](https://github.com/vaibhavkr2008/Prism/blob/main/lambda/README.md)
 
 ## Choose your download
 

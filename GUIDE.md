@@ -214,6 +214,6 @@ npm.cmd ci --ignore-scripts
 .\.venv\Scripts\python build_public.py
 ```
 
-The Windows build uses PyInstaller, the installed Node executable and the static frontend dependencies. Public builds live in public-site/dist. Serve this directory as the site root. No provider credentials are required to build. For desktop browser checks set PRISM_URL to the running adapter and run `node test_studio.mjs`. For the public browser test set PRISM_WEB=1 and PRISM_URL to the site. The test simulates the model reply, edits the project, reloads, restores and checks both files in the exported ZIP.
+The Windows build uses PyInstaller, the installed Node executable and the static frontend dependencies. The GitHub Pages workflow deploys only the static files in `dist/pages/`. For a local preview, run `python -m http.server 8788 --bind 127.0.0.1 --directory dist/pages`. The same build works under a repository subpath. No provider credentials are required to build. For desktop browser checks set PRISM_URL to the running adapter and run `node test_studio.mjs`. For the public browser test set PRISM_WEB=1 and PRISM_URL to the site. The test simulates the model reply, edits the project, reloads, restores and checks both files in the exported ZIP.
 
 The live model sometimes omits the required function response. Retry with a smaller change or a more explicit request for the files and desired output. Monitor provider usage in Google AI Studio. No app-side setting increases a provider quota.
